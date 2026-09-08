@@ -155,12 +155,12 @@ is_cv <- is_summary_wide %>%
 
 # ---- 10. WRITE FORMATTED EXCEL WORKBOOK ---------------------------------------
 wb <- createWorkbook()
-hdr_style <- createStyle(fontName = "Arial", fontColour = "FFFFFF", fgFill = "1F4E78",
+hdr_style <- createStyle(fontName = "Arial", fontColour = "#FFFFFF", fgFill = "#1F4E78",
                          halign = "center", valign = "center", textDecoration = "bold",
                          wrapText = TRUE, border = "TopBottomLeftRight")
-green_style <- createStyle(fgFill = "C6EFCE")
-red_style <- createStyle(fgFill = "FFC7CE")
-yellow_style <- createStyle(fgFill = "FFEB9C")
+green_style <- createStyle(fgFill = "#C6EFCE")
+red_style <- createStyle(fgFill = "#FFC7CE")
+yellow_style <- createStyle(fgFill = "#FFEB9C")
 
 addWorksheet(wb, "Detection Matrix")
 writeData(wb, "Detection Matrix", detect_matrix, headerStyle = hdr_style)
@@ -183,7 +183,7 @@ writeData(wb, "Class Detection Summary", class_summary, headerStyle = hdr_style)
 conditionalFormatting(wb, "Class Detection Summary",
                       cols = 2:ncol(class_summary), rows = 2:(nrow(class_summary) + 1),
                       type = "colourScale",
-                      style = c("FFC7CE", "FFEB9C", "C6EFCE"))
+                      style = c("#FFC7CE", "#FFEB9C", "#C6EFCE"))
 setColWidths(wb, "Class Detection Summary", cols = 1, widths = 34)
 setColWidths(wb, "Class Detection Summary", cols = 2:ncol(class_summary), widths = 9)
 
